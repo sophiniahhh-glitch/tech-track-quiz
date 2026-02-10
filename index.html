@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>科技跑道定位測驗｜高中 → 大學 → 研究所 → 產業</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --card2:#0f1730;
+      --text:#e9ecff;
+      --muted:#b9c0ffcc;
+      --line:#263157;
+      --accent:#7cf5c8;
+      --accent2:#8ab4ff;
+      --warn:#ffd27a;
+      --good:#9dffb1;
+      --bad:#ff8aa3;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 10% 10%, #19224a 0%, var(--bg) 60%) fixed;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header{
+      padding: 28px 18px 10px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .title{
+      display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    }
+    .badge{
+      font-size: 12px;
+      padding: 6px 10px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    h1{
+      margin:0;
+      font-size: clamp(22px, 2.5vw, 34px);
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 900px;
+    }
+    main{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 18px 60px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px){
+      main{ grid-template-columns: 1fr; }
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.02) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .tiny{
+      font-size: 12px; color: var(--muted);
+    }
+    .q{
+      padding: 12px 12px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius: 14px;
+      margin: 10px 0;
+    }
+    .qhead{
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      margin-bottom: 8px;
+    }
+    .qtitle{
+      font-weight: 700;
+      letter-spacing:.1px;
+    }
+    .options{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 540px){
+      .options{ grid-template-columns: 1fr; }
+    }
+    label.opt{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      transition: transform .05s ease, border-color .2s ease, background .2s ease;
+      user-select:none;
+    }
+    label.opt:hover{
+      transform: translateY(-1px);
+      border-color: rgba(124,245,200,.45);
+      background: rgba(124,245,200,.06);
+    }
+    input[type="radio"]{
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+    .btnrow{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 14px;
+    }
+    button{
+      border:none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor:pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
+      transition: transform .05s ease, opacity .2s ease;
+    }
+    button:hover{ transform: translateY(-1px); }
+    .primary{
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+      color: #071022;
+    }
+    .ghost{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text);
+    }
+    .warn{
+      background: rgba(255,210,122,.12);
+      border: 1px solid rgba(255,210,122,.35);
+      color: var(--warn);
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+    .resultBox{
+      display:none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,.18);
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 920px){
+      .grid2{ grid-template-columns: 1fr; }
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .kpi{
+      display:flex; gap:8px; flex-wrap:wrap; margin-top: 6px;
+    }
+    .scorebar{
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .scorebar > div{
+      height:100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+      width:0%;
+      transition: width .6s ease;
+    }
+    .mono{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .top3{
+      display:grid;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .rank{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      padding: 12px;
+    }
+    .rank h3{
+      margin:0 0 6px;
+      font-size: 15px;
+    }
+    .rank .why{
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+    .list{
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .flow{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+    }
+    .flow .node{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 10px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      margin: 10px 0;
+    }
+    .emoji{
+      font-size: 22px;
+      width: 30px;
+      text-align:center;
+      flex: 0 0 30px;
+    }
+    .arrow{
+      text-align:center;
+      color: var(--muted);
+      font-size: 18px;
+      margin: -4px 0;
+    }
+    .footerNote{
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    a{ color: var(--accent2); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>科技跑道定位測驗（高中版）</h1>
+      <span class="badge">A 理論/solver</span>
+      <span class="badge">B 系統/平台</span>
+      <span class="badge">C 產品/決策</span>
+      <span class="badge">D 數據/AI</span>
+    </div>
+    <p class="subtitle">
+      目標：用<strong>10題</strong>把你導向最適合的<strong>Top 3 組別組合</strong>（台大電機所 / 資工所 / 資管所 / 數據所），並給你一條可執行的
+      <strong>「高中 → 大學 → 研究所 → 產業」</strong>路線圖（含學科與學測建議、修課紀錄建議、對應職缺與生活型態）。
+    </p>
+  </header>
+
+  <main>
+    <!-- LEFT: QUIZ -->
+    <section class="card">
+      <h2>① 測驗題目（照直覺選）</h2>
+      <div class="tiny">每題選 1 個選項；按「算出我的 Top 3」即可。</div>
+
+      <form id="quiz">
+        <!-- Questions -->
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 1 題｜你最享受做哪件事？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q1" value="A" />A. 解數學題、想出比別人更快的解法</label>
+            <label class="opt"><input type="radio" name="q1" value="B" />B. 寫程式，讓系統跑得更快、更穩</label>
+            <label class="opt"><input type="radio" name="q1" value="C" />C. 想像一個產品怎麼被很多人使用</label>
+            <label class="opt"><input type="radio" name="q1" value="D" />D. 分析資料，找出隱藏的規律</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 2 題｜遇到難題你會先？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q2" value="A" />A. 抽象成模型/公式</label>
+            <label class="opt"><input type="radio" name="q2" value="B" />B. 拆系統、分模組</label>
+            <label class="opt"><input type="radio" name="q2" value="C" />C. 想「為什麼值得做」</label>
+            <label class="opt"><input type="radio" name="q2" value="D" />D. 先看數據再決定方向</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 3 題｜你比較不怕哪種困難？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q3" value="A" />A. 沒標準解</label>
+            <label class="opt"><input type="radio" name="q3" value="B" />B. 系統很大很複雜</label>
+            <label class="opt"><input type="radio" name="q3" value="C" />C. 溝通協調</label>
+            <label class="opt"><input type="radio" name="q3" value="D" />D. 數據雜亂不完整</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 4 題｜看到 AI 你最在意？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q4" value="A" />A. 背後數學與理論</label>
+            <label class="opt"><input type="radio" name="q4" value="B" />B. 部署與擴展（scale）</label>
+            <label class="opt"><input type="radio" name="q4" value="C" />C. 產品化與商業模式</label>
+            <label class="opt"><input type="radio" name="q4" value="D" />D. 用資料讓模型更好</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 5 題｜哪句話最像你？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q5" value="A" />A. 問題定義對，解法自然會出現</label>
+            <label class="opt"><input type="radio" name="q5" value="B" />B. 跑得起來最重要</label>
+            <label class="opt"><input type="radio" name="q5" value="C" />C. 技術最後要對人有用</label>
+            <label class="opt"><input type="radio" name="q5" value="D" />D. 數據會說真話</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 6 題｜你對硬體（晶片/電路）？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q6" value="A" />A. 很有興趣，想知道怎麼設計</label>
+            <label class="opt"><input type="radio" name="q6" value="B" />B. 有興趣，但偏系統層</label>
+            <label class="opt"><input type="radio" name="q6" value="C" />C. 還好，更在意應用</label>
+            <label class="opt"><input type="radio" name="q6" value="D" />D. 幾乎沒興趣</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 7 題｜你未來比較想？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q7" value="A" />A. 解決少數人才解得動的問題</label>
+            <label class="opt"><input type="radio" name="q7" value="B" />B. 成為大型系統關鍵工程師</label>
+            <label class="opt"><input type="radio" name="q7" value="C" />C. 成為產品/技術決策者</label>
+            <label class="opt"><input type="radio" name="q7" value="D" />D. 成為資料或 AI 專家</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 8 題｜你比較能接受？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q8" value="A" />A. 很難但很有價值</label>
+            <label class="opt"><input type="radio" name="q8" value="B" />B. 很累但很重要</label>
+            <label class="opt"><input type="radio" name="q8" value="C" />C. 不確定但影響很大</label>
+            <label class="opt"><input type="radio" name="q8" value="D" />D. 很雜但能找出模式</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 9 題｜你對被 AI 取代的看法？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q9" value="A" />A. 不擔心，AI 不會定義問題</label>
+            <label class="opt"><input type="radio" name="q9" value="B" />B. 不擔心，系統仍要人設計</label>
+            <label class="opt"><input type="radio" name="q9" value="C" />C. 有點擔心，想往決策走</label>
+            <label class="opt"><input type="radio" name="q9" value="D" />D. 不擔心，因為我做 AI</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="qhead"><div class="qtitle">第 10 題｜10 年後你希望被怎麼介紹？</div><div class="pill">選 1</div></div>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q10" value="A" />A. 問題到我手上就有解</label>
+            <label class="opt"><input type="radio" name="q10" value="B" />B. 沒有我系統跑不起來</label>
+            <label class="opt"><input type="radio" name="q10" value="C" />C. 我決定產品方向</label>
+            <label class="opt"><input type="radio" name="q10" value="D" />D. 我用數據改變決策</label>
+          </div>
+        </div>
+
+        <div class="btnrow">
+          <button type="button" class="primary" id="calcBtn">算出我的 Top 3 🚀</button>
+          <button type="button" class="ghost" id="fillDemoBtn">一鍵示範作答 ✨</button>
+          <button type="reset" class="ghost" id="resetBtn">清空重選</button>
+        </div>
+
+        <div id="warn" class="warn" style="display:none;">
+          你還有題目沒選完喔～先把 10 題都選完再計算 ✅
+        </div>
+      </form>
+
+      <div class="resultBox" id="resultBox">
+        <h2 style="margin-top:10px;">② 你的結果與 Top 3 組合</h2>
+
+        <div class="grid2">
+          <div class="card" style="background:rgba(0,0,0,.12); border-color: rgba(255,255,255,.10);">
+            <div class="kpi">
+              <span class="pill">A 理論/solver：<strong id="scoreA">0</strong></span>
+              <span class="pill">B 系統/平台：<strong id="scoreB">0</strong></span>
+              <span class="pill">C 產品/決策：<strong id="scoreC">0</strong></span>
+              <span class="pill">D 數據/AI：<strong id="scoreD">0</strong></span>
+            </div>
+            <div style="margin-top:10px;">
+              <div class="mono">傾向強度（0–100%）</div>
+              <div style="margin-top:8px;">
+                <div class="mono">A</div><div class="scorebar"><div id="barA"></div></div>
+                <div class="mono" style="margin-top:8px;">B</div><div class="scorebar"><div id="barB"></div></div>
+                <div class="mono" style="margin-top:8px;">C</div><div class="scorebar"><div id="barC"></div></div>
+                <div class="mono" style="margin-top:8px;">D</div><div class="scorebar"><div id="barD"></div></div>
+              </div>
+            </div>
+            <p class="footerNote">
+              小提醒：這是「方向雷達」，不是命運。你可以用修課、專題、競賽把自己調到想去的位置。
+            </p>
+          </div>
+
+          <div class="card" style="background:rgba(0,0,0,.12); border-color: rgba(255,255,255,.10);">
+            <div class="pill" id="typeLine">你的主型：—</div>
+            <div class="top3" id="top3"></div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">③ 高中現階段建議（學科 × 學測 × 修課紀錄）</h2>
+        <div class="grid2">
+          <div class="rank">
+            <h3>📚 高中學科策略（你現在就能做）</h3>
+            <ul class="list" id="hsSubjects"></ul>
+          </div>
+          <div class="rank">
+            <h3>📝 學測建議（對應科技路線）</h3>
+            <ul class="list" id="gsatTips"></ul>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">④ 大學修課紀錄（最像「可被看見的實力」）</h2>
+        <div class="rank">
+          <p class="why" id="uniCoursesLead" style="margin:0 0 8px;"></p>
+          <ul class="list" id="uniCourses"></ul>
+        </div>
+
+        <h2 style="margin-top:14px;">⑤ 對應科技業職缺與生活型態（務實版）</h2>
+        <div class="grid2">
+          <div class="rank">
+            <h3>💼 典型職缺（你會做什麼）</h3>
+            <ul class="list" id="jobs"></ul>
+          </div>
+          <div class="rank">
+            <h3>🌙 生活型態（你會怎麼過日子）</h3>
+            <ul class="list" id="lifestyle"></ul>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">⑥ 路線圖：高中 → 大學 → 研究所 → 產業（可愛清楚圖）</h2>
+        <div class="flow" id="flow"></div>
+
+        <div class="rank" style="margin-top:12px;">
+          <h3>💌 給你的鼓勵</h3>
+          <p class="why" id="cheer"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: GUIDE -->
+    <aside class="card">
+      <h2>快速指南（你會拿到什麼）</h2>
+      <ul class="list">
+        <li><strong>Top 3 組別組合</strong>（EE/CS/MIS/DS 混合）＋原因</li>
+        <li><strong>高中學科</strong>建議（數學/理化/資訊/英文等的「該怎麼讀」）</li>
+        <li><strong>學測策略</strong>（把分數變成「可選擇權」）</li>
+        <li><strong>大學修課紀錄</strong>建議（最能讓教授與公司相信你的證據）</li>
+        <li><strong>對應職缺</strong>（專業、工作內容、生活型態）</li>
+        <li><strong>可愛路線圖</strong>（高中 → 大學 → 研究所 → 產業）</li>
+      </ul>
+
+      <div class="warn">
+        ✅ 想走「科技核心」：通常要同時具備<br/>
+        <strong>數學（抽象）＋程式（實作）＋系統（規模）</strong><br/>
+        你會看到結果如何把這三者拼起來。
+      </div>
+
+      <div class="rank" style="margin-top:12px;">
+        <h3>四大方向對照（看懂就贏一半）</h3>
+        <ul class="list">
+          <li><strong>A</strong>：演算法 / Solver / EDA（少而貴）</li>
+          <li><strong>B</strong>：系統 / 分散式 / 平台（大廠命脈）</li>
+          <li><strong>C</strong>：資管 / 產品 / 決策（影響路線與資源）</li>
+          <li><strong>D</strong>：數據 / AI / 模型（應用廣、分化大）</li>
+        </ul>
+      </div>
+
+      <p class="footerNote">
+        你可以把本頁存成 <span class="mono">.html</span> 檔，雙擊就能在離線打開使用。
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    // ---------- Mapping: tracks (Top 3 combos) ----------
+    // We output "組別組合"（不點名教授），以高中生可理解的「方向」呈現
+    const TRACKS = {
+      A: [
+        {
+          title: "🥇 Top 1｜電機所：EDA（電子設計自動化）＋資工所：演算法/最佳化",
+          why: "你偏好「把問題建模成約束／最佳化」並把解法做到又快又準。這條路對應 solver、EDA、效能最佳化，是典型的「少而貴」人才。",
+          hs: [
+            "數學要當主科：極限、微積分概念、排列組合、數列、機率（把題目變模型）。",
+            "加強程式思維：C++/Python 至少一門，練資料結構與基本演算法。",
+            "物理保持理解：力學/電磁不用背，重在推理與建模。"
+          ],
+          gsat: [
+            "數學：目標是「穩定拿到高分段」→ 你需要的是選擇權。",
+            "英文：科技文獻與面試都吃英文，學測英文高分是長期投資。",
+            "自然：物理能拉開差距（電磁/波動概念對 EDA/硬體很有幫助）。"
+          ],
+          uniLead: "修課紀錄要像在說：『我能把抽象問題變成可執行的程式，且能分析效能與正確性。』",
+          uni: [
+            "資料結構、演算法、離散數學、最佳化/線性代數、機率",
+            "系統程式/OS 基礎（懂效能瓶頸與記憶體）",
+            "（偏 EE）VLSI/數位電路概念、計算機架構（至少懂基本名詞與限制）",
+            "專題：solver/heuristic/benchmark（寫出可重現實驗與效能報告）"
+          ],
+          jobs: [
+            "EDA / Solver RD（constraint solving、optimization、C++性能）",
+            "CAD / Design Automation Engineer（flow、methodology、tool integration）",
+            "Performance / Infrastructure Optimization（把複雜系統跑得更快）"
+          ],
+          life: [
+            "工作型態：深度思考＋大量 debug/profiling；會有「卡關→突破」的成就感。",
+            "節奏：接近研發節奏，偶爾遇到 deadline 會衝刺；平常偏專注、長段工作時間。",
+            "人際：小而精的團隊，重視技術討論與論證。"
+          ],
+          flow: {
+            hs: ["數學強化", "程式入門(C++/Python)", "做一個小型 solver 專題"],
+            uni: ["演算法+最佳化", "C++系統能力", "專題/競賽：benchmark+report"],
+            grad: ["EDA/Optimization/Systems 其一深化", "論文：效率/正確性/可擴展性"],
+            ind: ["NVIDIA/Synopsys/Cadence/TSMC EDA", "角色：solver/CAD/infra"]
+          },
+          cheer: "你這條路屬於「越難越值錢」。只要你願意把數學與程式練到『可重現、可量化』，未來就是你挑工作，而不是工作挑你。"
+        },
+        {
+          title: "🥈 Top 2｜資工所：AI 理論/Optimization ＋ 數據所：模型工程（偏硬核）",
+          why: "你可以走『AI 的底層』：最佳化、泛化、訓練穩定性。你不是只用模型，而是能解釋與改進模型。",
+          hs: [
+            "數學（函數、微積分概念、機率）＋英文閱讀（科普/技術文）",
+            "Python：把數學做成程式（小實驗：梯度下降、線性回歸）"
+          ],
+          gsat: [
+            "數學與英文要拉高：AI 研究/工程都高度依賴。",
+            "自然：物理化學維持基本盤即可（除非你也想走硬體）。"
+          ],
+          uniLead: "讓履歷看起來像：『我能把模型訓練到穩、做實驗嚴謹、懂理論也能實作。』",
+          uni: [
+            "線性代數、機率統計、最佳化、ML/DL",
+            "系統基礎：資料處理、GPU/並行（加分）",
+            "專題：可重現實驗、ablation、清楚的實驗設計"
+          ],
+          jobs: [
+            "ML Engineer / Research Engineer（模型訓練、效能、穩定性）",
+            "Applied Scientist（需強實驗能力）",
+            "AI Infrastructure（偏硬核的訓練/推論效率）"
+          ],
+          life: [
+            "工作型態：實驗迭代很多，重視數據與對照組。",
+            "節奏：看專案，可能有 demo/上線節點；需要耐心與紀律。",
+            "人際：跨團隊（產品/工程/研究）合作多。"
+          ],
+          flow: {
+            hs: ["數學+英文打底", "Python做小模型", "寫實驗報告"],
+            uni: ["ML/DL+統計", "最佳化", "GPU/並行加分"],
+            grad: ["研究題目：訓練穩定/效率/可信", "論文：嚴謹對照實驗"],
+            ind: ["AI公司/平台商", "角色：ML/Research/Infra"]
+          },
+          cheer: "你不是在追潮流，你是在打造『理解潮流的人』。把每個實驗都寫成可重現筆記，你會跑得比大多數人更遠。"
+        },
+        {
+          title: "🥉 Top 3｜資工所：系統/效能 ＋ 電機所：IC/架構（跨硬軟）",
+          why: "你適合把『硬體限制』變成『系統優勢』：懂架構、懂效能、能把東西做出來跑得快。",
+          hs: [
+            "數學與物理：保持推理能力（尤其電磁/波動概念）。",
+            "程式：C/C++ 或 Python 任一，但要開始碰效能觀念（時間/空間）。"
+          ],
+          gsat: [
+            "數學：穩定高分；物理：理解題型比刷題更重要。",
+            "英文：之後看 spec、paper、討論都用得到。"
+          ],
+          uniLead: "修課紀錄要能證明你『懂底層』：OS、架構、並行、效能分析。",
+          uni: [
+            "OS、計算機組織/架構、平行/分散式、計算機網路",
+            "（偏 EE）數位系統/架構、硬體加速概念",
+            "專題：profiling、bottleneck 分析、性能提升報告"
+          ],
+          jobs: [
+            "System/Platform Engineer（大型系統效能與可靠性）",
+            "Compiler/Runtime/Performance Engineer（排程、最佳化）",
+            "HW-SW Co-design（加速器/平台整合）"
+          ],
+          life: [
+            "工作型態：大量分析與工程落地；debug 範圍大但成就感也大。",
+            "節奏：有 release/上線節點；值班/ on-call 依公司而定。",
+            "人際：跨組協作多，溝通與技術文件很重要。"
+          ],
+          flow: {
+            hs: ["數學+物理", "C/C++基礎", "做一個效能小專案"],
+            uni: ["OS/網路/分散式", "架構/並行", "專題：效能提升"],
+            grad: ["系統/架構/編譯其一深化", "論文：可擴展與效能"],
+            ind: ["NVIDIA/雲端/大型平台", "角色：system/perf/infra"]
+          },
+          cheer: "你走的是『把複雜系統變可靠』的路。這種人越到大公司越稀缺，因為大家都想做功能，只有你能把它做成能跑一萬台。"
+        }
+      ],
+      B: [
+        {
+          title: "🥇 Top 1｜資工所：系統/分散式/效能（平台核心）",
+          why: "你偏好「把東西做成能跑、能擴、能穩」。未來 AI 時代更需要平台人才。",
+          hs: [
+            "先把程式練成肌肉：資料結構入門＋大量練習。",
+            "數學維持上緣：函數、排列組合、機率（對系統分析也有用）。",
+            "英文閱讀：提早習慣讀技術文章/文件。"
+          ],
+          gsat: [
+            "英文、數學是你未來的『槓桿科目』：越高分越有選擇權。",
+            "自然：物理/化學維持可接受的基本盤即可。"
+          ],
+          uniLead: "讓修課紀錄像：『我能設計與維護大型系統，並把它做得可靠。』",
+          uni: [
+            "OS、計算機網路、分散式系統、資料庫",
+            "平行計算、效能工程、可靠性/測試",
+            "專題：做出可用的服務（monitoring、deploy、SLO）"
+          ],
+          jobs: [
+            "Backend / Distributed Systems Engineer",
+            "Site Reliability Engineer (SRE) / Platform Engineer",
+            "Performance Engineer / Infrastructure Engineer"
+          ],
+          life: [
+            "工作型態：工程落地多；可能有 on-call（看公司）。",
+            "節奏：上線與維運節點明確；成就感來自穩定與規模。",
+            "人際：跨團隊協作很常見，文件與溝通是能力的一部分。"
+          ],
+          flow: {
+            hs: ["程式+資料結構", "做一個小服務", "學會寫README/文件"],
+            uni: ["OS/網路/分散式", "資料庫", "專題：部署與監控"],
+            grad: ["系統研究或工程化", "論文：效能/可靠性/安全"],
+            ind: ["雲端/平台商/NVIDIA", "角色：platform/SRE/perf"]
+          },
+          cheer: "你會成為那種『大家都依賴、但很少人能取代』的人。系統做得穩，就是你的超能力。"
+        },
+        {
+          title: "🥈 Top 2｜電機所：IC/SoC/架構 ＋ 資工所：系統（硬軟整合）",
+          why: "你適合把硬體限制當成設計條件，從架構到系統一起設計，走 HW-SW co-design。",
+          hs: [
+            "物理（電磁/波動）與數學保持理解力。",
+            "程式與基礎電路概念都要碰一點（不用太深）。"
+          ],
+          gsat: [
+            "數學高分是硬門檻；英文是加速器。",
+            "自然：物理能拉開差距。"
+          ],
+          uniLead: "你的修課紀錄要同時證明：『我懂系統，也懂硬體邊界。』",
+          uni: [
+            "計算機架構、OS、並行/分散式",
+            "（偏 EE）數位電路/架構概念、硬體加速",
+            "專題：用 profiling 把 bottleneck 對到硬體/系統設計"
+          ],
+          jobs: [
+            "HW-SW Co-design Engineer",
+            "Performance/Compiler/Runtime Engineer",
+            "SoC Platform Engineer"
+          ],
+          life: [
+            "工作型態：跨域、學得快；會跟硬體團隊與軟體團隊都合作。",
+            "節奏：跟產品節點走，常見里程碑式衝刺。",
+            "人際：需要把技術講清楚，文件能力很重要。"
+          ],
+          flow: {
+            hs: ["數學+物理", "寫程式", "做一個效能小專題"],
+            uni: ["架構+OS", "並行/分散式", "硬體概念加分"],
+            grad: ["架構/系統/編譯深化", "論文：效能與可擴展"],
+            ind: ["半導體/雲端/平台", "角色：co-design/perf"]
+          },
+          cheer: "你不只是工程師，你會是『能把事情串起來的人』。串起來的人，最後都站在核心。"
+        },
+        {
+          title: "🥉 Top 3｜資工所：資安（系統安全/雲端安全）",
+          why: "你若也在意風險與可靠性，資安會成為系統人才的強力護城河。",
+          hs: [
+            "程式＋網路概念（HTTP、基本網路）先建立。",
+            "英文閱讀：資安資訊多為英文，越早習慣越好。"
+          ],
+          gsat: [
+            "英文：越強越能跟上資訊更新速度。",
+            "數學：保持上緣（邏輯、機率有用）。"
+          ],
+          uniLead: "修課紀錄要像：『我懂系統，也懂攻防。』",
+          uni: [
+            "作業系統、網路、系統安全、密碼學基礎",
+            "專題：CTF/安全測試/雲端權限模型",
+            "寫清楚 threat model 與防禦策略"
+          ],
+          jobs: [
+            "Security Engineer / Cloud Security",
+            "Product Security / Application Security",
+            "Security Researcher（偏研究）"
+          ],
+          life: [
+            "工作型態：分析與驗證多；可能遇到緊急事件需支援。",
+            "節奏：看事件與產品節點；需要持續學習。",
+            "人際：與開發、運維、法遵合作多。"
+          ],
+          flow: {
+            hs: ["程式+網路入門", "CTF入門", "做一個安全小專題"],
+            uni: ["OS/網路/安全", "密碼學基礎", "專題：攻防與修補"],
+            grad: ["系統安全或AI安全", "論文：威脅模型與防禦"],
+            ind: ["各大科技公司", "角色：security"]
+          },
+          cheer: "當大家只顧著做功能時，你在守住底線。守底線的人，永遠有位置。"
+        }
+      ],
+      C: [
+        {
+          title: "🥇 Top 1｜資管所：產品/數位轉型/資訊系統（決策與協作核心）",
+          why: "你對『把技術變成可用、可賣、可擴大』更有熱情。資管把你放在「資源配置與方向」的位置。",
+          hs: [
+            "英文要強：未來寫 proposal、簡報、協作都吃英文。",
+            "培養表達：把複雜事講清楚（寫作/簡報）。",
+            "資訊基礎：Python/SQL 入門，知道技術怎麼運作。"
+          ],
+          gsat: [
+            "英文：越高分，越能走國際產品/策略。",
+            "數學：至少穩定（不必追極限，但不能放）。"
+          ],
+          uniLead: "修課紀錄要能證明：『我懂需求、懂數據、也懂基本技術。』",
+          uni: [
+            "資料庫/SQL、商業分析、產品管理、HCI",
+            "基本程式課（至少能寫出 demo）",
+            "專題：做一個可用產品＋用數據驗證需求"
+          ],
+          jobs: [
+            "Product Manager (PM) / Technical PM",
+            "Business Analyst / Growth",
+            "IT/Enterprise Systems / Solution"
+          ],
+          life: [
+            "工作型態：溝通密集、會議多；需要整合各方利益。",
+            "節奏：跟產品節點走；壓力來自協調與決策。",
+            "人際：跨部門合作是日常，表達能力 = 產能。"
+          ],
+          flow: {
+            hs: ["英文+表達", "Python/SQL入門", "做一個小產品"],
+            uni: ["資料庫/分析/產品", "HCI", "專題：可用產品+數據驗證"],
+            grad: ["資管：策略/系統/產品", "論文：用數據解決實際問題"],
+            ind: ["科技公司/顧問/新創", "角色：PM/BA"]
+          },
+          cheer: "你擅長把技術變成價值。能把人和技術黏在一起的人，往往走到最後變成做決策的人。"
+        },
+        {
+          title: "🥈 Top 2｜數據所：Business Analytics（用數據做決策）",
+          why: "你喜歡用數據說服、用實驗驗證。這是資管路線最強的『硬證據』。",
+          hs: [
+            "英文＋基本統計觀念（平均、變異、相關）。",
+            "Python/試算表：學會把資料整理成可用。"
+          ],
+          gsat: [
+            "英文：閱讀與表達很重要。",
+            "數學：把機率統計基礎顧好。"
+          ],
+          uniLead: "讓修課與作品像：『我能把資料變成可執行的決策。』",
+          uni: [
+            "統計、資料視覺化、因果推論/實驗設計（加分）",
+            "SQL、資料工程基礎",
+            "專題：A/B test、指標設計、可解釋結論"
+          ],
+          jobs: [
+            "Data Analyst / Product Analyst",
+            "Growth / Experimentation",
+            "Business Data Scientist（偏決策）"
+          ],
+          life: [
+            "工作型態：與產品/行銷/工程大量協作；需要寫清楚結論。",
+            "節奏：跟產品迭代走；會有短週期交付。",
+            "人際：說服與溝通能力很重要。"
+          ],
+          flow: {
+            hs: ["英文+統計入門", "Python/SQL入門", "做一個資料小專題"],
+            uni: ["統計/視覺化/SQL", "實驗設計", "專題：指標與A/B"],
+            grad: ["數據所深化：實驗/因果/策略", "論文：可落地方法"],
+            ind: ["平台/電商/金融", "角色：analysis/experimentation"]
+          },
+          cheer: "你把『感覺』變成『證據』。這種能力在任何產業都會被需要。"
+        },
+        {
+          title: "🥉 Top 3｜資工所：HCI/Applied AI（產品體驗＋技術理解）",
+          why: "你在意『人怎麼用』，又不想離開技術。HCI/Applied AI 讓你做出能被用到的東西。",
+          hs: [
+            "英文＋表達：寫清楚設計理由。",
+            "程式：做出 demo（網頁/APP 任一）。"
+          ],
+          gsat: [
+            "英文：表達與閱讀都重要。",
+            "數學：維持可接受（做實驗分析仍需要）。"
+          ],
+          uniLead: "作品集比什麼都重要：做出 demo＋使用者回饋。",
+          uni: [
+            "HCI、前端/APP、基礎資料分析",
+            "專題：可用的產品原型＋使用者測試",
+            "能清楚說出 trade-off 與決策理由"
+          ],
+          jobs: [
+            "Product Engineer（偏前端/全端）",
+            "UX Engineer / UX Research（偏技術）",
+            "Applied AI PM/Engineer（視能力）"
+          ],
+          life: [
+            "工作型態：快速迭代，常做 demo；重視回饋與細節。",
+            "節奏：跟產品節點走；容易看到成果。",
+            "人際：跟設計/產品/工程都會合作。"
+          ],
+          flow: {
+            hs: ["做一個作品demo", "學會寫說明", "收集回饋改版"],
+            uni: ["HCI+工程", "資料分析入門", "專題：作品集"],
+            grad: ["HCI/Applied AI 深化", "論文：可用性/效益"],
+            ind: ["產品公司/新創", "角色：product+tech"]
+          },
+          cheer: "你會把『技術』變成『體驗』。能做出讓人愛用的東西，你就永遠有舞台。"
+        }
+      ],
+      D: [
+        {
+          title: "🥇 Top 1｜數據所：AI / Data Science（模型＋實驗）＋資工所：ML 工程",
+          why: "你偏好從資料出發做模型，用實驗把效果拉上去。這條路就業面最廣，但要走『硬核』才有上限。",
+          hs: [
+            "數學：機率、函數、基本微積分概念。",
+            "Python：把一個小模型跑起來（回歸、分類）。",
+            "英文：閱讀能力越早練越賺。"
+          ],
+          gsat: [
+            "數學＋英文：是你未來能不能進核心的關鍵。",
+            "自然：維持基本盤即可，除非你也想走硬體。"
+          ],
+          uniLead: "修課紀錄要能證明：『我不只會用模型，我能做嚴謹實驗、懂資料管線。』",
+          uni: [
+            "線代、機率統計、ML/DL、資料工程（SQL/ETL）",
+            "實驗設計/可重現（很加分）",
+            "專題：端到端 pipeline＋模型效果分析"
+          ],
+          jobs: [
+            "ML Engineer / Data Scientist（偏模型）",
+            "Applied Scientist（偏研究）",
+            "MLOps / AI Platform（偏系統）"
+          ],
+          life: [
+            "工作型態：大量實驗；模型好壞由數據說話。",
+            "節奏：與產品節點耦合；需要耐心與紀律。",
+            "人際：跨團隊（產品/工程/研究）溝通頻繁。"
+          ],
+          flow: {
+            hs: ["數學+英文", "Python跑小模型", "寫可重現報告"],
+            uni: ["線代/統計/ML", "SQL+資料工程", "專題：pipeline"],
+            grad: ["數據所深化：模型/因果/系統其一", "論文：嚴謹實驗"],
+            ind: ["平台/金融/AI公司", "角色：ML/DS/MLOps"]
+          },
+          cheer: "你有把『雜亂資料』變成『可用力量』的天賦。只要把可重現與嚴謹當習慣，你會跑得很穩。"
+        },
+        {
+          title: "🥈 Top 2｜資工所：系統/分散式 ＋ 數據所：AI 工程（偏平台）",
+          why: "你不是只做模型，你想把模型『上線、擴展、監控』。這是大公司最缺的 AI 平台人才。",
+          hs: [
+            "程式（資料結構）＋英文（文件閱讀）。",
+            "數學保持：機率/函數基本盤。"
+          ],
+          gsat: [
+            "英文與數學：先把可選擇權拉出來。",
+            "自然：維持基本盤即可。"
+          ],
+          uniLead: "修課紀錄要像：『我能做模型，也能把它變成服務。』",
+          uni: [
+            "OS、網路、分散式、資料庫",
+            "ML/DL 基礎＋MLOps 概念",
+            "專題：推論服務、監控、成本/延遲優化"
+          ],
+          jobs: [
+            "AI Platform Engineer / MLOps",
+            "Inference Optimization Engineer",
+            "Distributed Training Engineer"
+          ],
+          life: [
+            "工作型態：工程落地＋性能/成本 trade-off。",
+            "節奏：上線節點明確；可能有 on-call。",
+            "人際：與產品、研究、SRE 一起工作。"
+          ],
+          flow: {
+            hs: ["程式+資料結構", "做一個簡單AI服務", "寫部署說明"],
+            uni: ["系統/分散式", "資料庫", "ML+MLOps"],
+            grad: ["AI平台/分散式訓練", "論文：效率/可靠性"],
+            ind: ["雲端/平台商", "角色：AI platform"]
+          },
+          cheer: "你在打造『能讓 AI 真的被用到』的基礎建設。這種工作看似低調，但非常稀缺、非常關鍵。"
+        },
+        {
+          title: "🥉 Top 3｜電機所：訊號/智慧網路（AI×通訊）＋ 數據所：應用模型",
+          why: "你喜歡資料與模型，也不排斥實體世界（通訊、感測、邊緣）。這條路很適合做 edge AI 與智慧網路。",
+          hs: [
+            "物理/數學維持理解力（波、訊號、函數）。",
+            "Python：做資料處理與簡單模型。"
+          ],
+          gsat: [
+            "數學：穩定高分；英文：提升閱讀與表達。",
+            "自然：物理能加分。"
+          ],
+          uniLead: "修課紀錄要像：『我能把訊號/網路問題用AI方法解。』",
+          uni: [
+            "訊號處理、機率、ML/DL",
+            "通訊/網路基礎",
+            "專題：edge AI、延遲/能耗限制下的模型設計"
+          ],
+          jobs: [
+            "Edge AI Engineer",
+            "Wireless/Network ML Engineer",
+            "Applied ML in sensing/IoT"
+          ],
+          life: [
+            "工作型態：理論＋實驗混合；常要跟硬體限制妥協。",
+            "節奏：依產品節點；測試與驗證會花時間。",
+            "人際：跨域合作（硬體/網路/AI）。"
+          ],
+          flow: {
+            hs: ["數學+物理", "Python資料處理", "做一個小edge專題"],
+            uni: ["訊號+ML", "通訊/網路", "專題：能耗/延遲"],
+            grad: ["AI×通訊/感測", "論文：限制下的最佳化"],
+            ind: ["通訊/IoT/平台", "角色：edge AI"]
+          },
+          cheer: "你在做的是『把 AI 帶到現實世界』。當 AI 不只在雲端，而是在每個設備上跑，你的價值會非常直觀。"
+        }
+      ]
+    };
+
+    // ---------- Helpers ----------
+    function getSelected(form, name){
+      const el = form.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : null;
+    }
+
+    function computeScores(){
+      const form = document.getElementById("quiz");
+      const scores = {A:0,B:0,C:0,D:0};
+      for(let i=1;i<=10;i++){
+        const v = getSelected(form, "q"+i);
+        if(!v) return null;
+        scores[v] += 1;
+      }
+      return scores;
+    }
+
+    function sortedTypes(scores){
+      // returns array of {t, v} sorted desc
+      return Object.entries(scores)
+        .map(([t,v])=>({t,v}))
+        .sort((a,b)=> b.v - a.v);
+    }
+
+    function typeLabel(t){
+      return ({
+        A:"A｜理論/solver",
+        B:"B｜系統/平台",
+        C:"C｜產品/決策",
+        D:"D｜數據/AI"
+      })[t] || t;
+    }
+
+    function renderList(id, arr){
+      const ul = document.getElementById(id);
+      ul.innerHTML = "";
+      arr.forEach(x=>{
+        const li = document.createElement("li");
+        li.textContent = x;
+        ul.appendChild(li);
+      });
+    }
+
+    function makeFlow(flow){
+      const box = document.getElementById("flow");
+      box.innerHTML = "";
+
+      const makeNode = (emoji, title, items) => {
+        const node = document.createElement("div");
+        node.className = "node";
+        node.innerHTML = `
+          <div class="emoji">${emoji}</div>
+          <div>
+            <div style="font-weight:900; margin-bottom:4px;">${title}</div>
+            <div class="tiny">${items.map(s=>`• ${s}`).join("<br/>")}</div>
+          </div>
+        `;
+        return node;
+      };
+
+      box.appendChild(makeNode("🧑‍🎓", "高中（建立選擇權）", flow.hs));
+      box.appendChild(Object.assign(document.createElement("div"), {className:"arrow", innerHTML:"⬇️"}));
+      box.appendChild(makeNode("🏫", "大學（修課紀錄＝可被看見的實力）", flow.uni));
+      box.appendChild(Object.assign(document.createElement("div"), {className:"arrow", innerHTML:"⬇️"}));
+      box.appendChild(makeNode("🎓", "研究所（做出一個能被引用/被用的成果）", flow.grad));
+      box.appendChild(Object.assign(document.createElement("div"), {className:"arrow", innerHTML:"⬇️"}));
+      box.appendChild(makeNode("🏢", "產業（對應職缺與成長曲線）", flow.ind));
+    }
+
+    function buildGeneralAdvice(primaryType, secondaryType){
+      // Slightly tailor HS/GSAT advice based on primary type, but keep concise.
+      // We'll combine the Top1 track advice already, plus add 2-3 global bullets.
+      const extraHS = [];
+      const extraGSAT = [];
+
+      if(primaryType === "A"){
+        extraHS.push("每天固定一段『深度思考』：把一道題寫成「模型→假設→解法→檢查」。");
+        extraHS.push("嘗試競賽/專題：數學建模、資訊競賽、或自己做小 solver（可用簡單搜索/回溯開始）。");
+        extraGSAT.push("數學要「穩定」：不只會難題，也要少失誤；錯題本要分類（觀念/計算/策略）。");
+      } else if(primaryType === "B"){
+        extraHS.push("提早練『寫清楚』：README、報告、流程圖；系統人才靠文件放大影響力。");
+        extraHS.push("做一個可部署的小作品：例如簡單網站/API，學會基本部署概念。");
+        extraGSAT.push("英文閱讀要做長期：每天 15 分鐘，比考前爆讀有效。");
+      } else if(primaryType === "C"){
+        extraHS.push("每週做一次『輸出』：簡報/短文/影片，把一個技術概念講給同學聽。");
+        extraHS.push("做作品時練「需求→指標→驗證」：用小數據證明你的設計決策。");
+        extraGSAT.push("國英科一起顧：未來 PM/策略很吃表達與閱讀。");
+      } else if(primaryType === "D"){
+        extraHS.push("用一個資料集做端到端：清理→建模→評估→寫報告（可重現）。");
+        extraHS.push("把統計當工具箱：平均不夠，要懂變異、偏差、抽樣。");
+        extraGSAT.push("數學不要只追題海：要把機率/函數觀念真正理解，後面 ML 會用到。");
+      }
+
+      // Secondary tie-break tips
+      if(secondaryType && secondaryType !== primaryType){
+        extraHS.push(`你也帶有 ${typeLabel(secondaryType)} 傾向：可以把專題往「${secondaryType==='A'?'理論嚴謹':'工程落地'}」再加一點。`);
+      }
+
+      return {extraHS, extraGSAT};
+    }
+
+    // ---------- Main calc ----------
+    document.getElementById("calcBtn").addEventListener("click", ()=>{
+      const scores = computeScores();
+      const warn = document.getElementById("warn");
+      if(!scores){
+        warn.style.display = "block";
+        return;
+      }
+      warn.style.display = "none";
+
+      const total = 10;
+      const sorted = sortedTypes(scores);
+      const primary = sorted[0].t;
+      const secondary = sorted[1].t;
+
+      // Update score numbers
+      document.getElementById("scoreA").textContent = scores.A;
+      document.getElementById("scoreB").textContent = scores.B;
+      document.getElementById("scoreC").textContent = scores.C;
+      document.getElementById("scoreD").textContent = scores.D;
+
+      // Bars
+      const pct = t => Math.round(scores[t]*100/total);
+      document.getElementById("barA").style.width = pct("A")+"%";
+      document.getElementById("barB").style.width = pct("B")+"%";
+      document.getElementById("barC").style.width = pct("C")+"%";
+      document.getElementById("barD").style.width = pct("D")+"%";
+
+      // Type line
+      let line = `你的主型：<strong>${typeLabel(primary)}</strong>`;
+      if(sorted[1].v === sorted[0].v){
+        line += `（與 <strong>${typeLabel(secondary)}</strong> 並列）`;
+      } else {
+        line += `｜次型：<strong>${typeLabel(secondary)}</strong>`;
+      }
+      document.getElementById("typeLine").innerHTML = line;
+
+      // Pick Top3 tracks for primary type (simple & robust for HS use)
+      const top = TRACKS[primary];
+
+      // Render Top3
+      const top3 = document.getElementById("top3");
+      top3.innerHTML = "";
+      top.forEach((t)=>{
+        const div = document.createElement("div");
+        div.className = "rank";
+        div.innerHTML = `
+          <h3>${t.title}</h3>
+          <p class="why">${t.why}</p>
+        `;
+        top3.appendChild(div);
+      });
+
+      // Use Top1 for detailed advice blocks (keeps page concise & actionable)
+      const t1 = top[0];
+
+      // Add general advice based on primary/secondary
+      const {extraHS, extraGSAT} = buildGeneralAdvice(primary, secondary);
+
+      renderList("hsSubjects", [...t1.hs, ...extraHS]);
+      renderList("gsatTips", [...t1.gsat, ...extraGSAT]);
+
+      document.getElementById("uniCoursesLead").textContent = t1.uniLead;
+      renderList("uniCourses", t1.uni);
+      renderList("jobs", t1.jobs);
+      renderList("lifestyle", t1.life);
+
+      makeFlow(t1.flow);
+
+      // Cheer
+      const cheer = document.getElementById("cheer");
+      const cute = [
+        "你現在做的每一次練習，都是在幫未來的自己『開技能樹』🌱",
+        "不要追著「最紅」跑，去練「最稀缺」：可重現、可量化、可落地 ✨",
+        "只要你每天前進一小步，幾個月後你會發現自己已經走到很多人不敢走的地方。"
+      ];
+      cheer.textContent = `${t1.cheer}  ${cute[Math.floor(Math.random()*cute.length)]}`;
+
+      // Show result box
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("resultBox").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    // Demo answers (for quick preview)
+    document.getElementById("fillDemoBtn").addEventListener("click", ()=>{
+      const form = document.getElementById("quiz");
+      const demo = ["A","B","A","A","A","B","A","A","A","A"]; // A-dominant (solver-ish)
+      for(let i=1;i<=10;i++){
+        const v = demo[i-1];
+        const el = form.querySelector(`input[name="q${i}"][value="${v}"]`);
+        if(el) el.checked = true;
+      }
+      document.getElementById("warn").style.display = "none";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", ()=>{
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("warn").style.display = "none";
+      // reset bars
+      ["A","B","C","D"].forEach(t=>{
+        const bar = document.getElementById("bar"+t);
+        if(bar) bar.style.width = "0%";
+      });
+    });
+  </script>
+</body>
+</html>
